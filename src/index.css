@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 270 100% 5%;
+    --foreground: 270 20% 95%;
+
+    --card: 270 60% 10%;
+    --card-foreground: 270 20% 95%;
+    --card-border: 270 40% 22%;
+
+    --popover: 270 60% 8%;
+    --popover-foreground: 270 20% 95%;
+
+    --primary: 270 60% 50%;
+    --primary-foreground: 270 100% 98%;
+    --primary-glow: 270 70% 60%;
+
+    --secondary: 270 40% 15%;
+    --secondary-foreground: 270 20% 90%;
+
+    --muted: 270 30% 18%;
+    --muted-foreground: 270 15% 60%;
+
+    --accent: 270 50% 30%;
+    --accent-foreground: 270 20% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 40% 18%;
+    --input: 270 40% 18%;
+    --ring: 270 60% 50%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 270 100% 5%;
+    --sidebar-foreground: 270 20% 95%;
+    --sidebar-primary: 270 60% 50%;
+    --sidebar-primary-foreground: 270 100% 98%;
+    --sidebar-accent: 270 40% 15%;
+    --sidebar-accent-foreground: 270 20% 95%;
+    --sidebar-border: 270 40% 18%;
+    --sidebar-ring: 270 60% 50%;
+
+    /* Custom SONIVO tokens */
+    --sonivo-deep: 270 100% 5%;
+    --sonivo-purple: 270 60% 50%;
+    --sonivo-lilac: 270 75% 80%;
+    --sonivo-glow: 270 85% 70%;
+    --sonivo-card-bg: 270 60% 10% / 0.4;
+    --sonivo-icon-bg: 270 50% 30%;
+  }
+
+  .dark {
+    --background: 270 100% 5%;
+    --foreground: 270 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(180deg, 
+      hsl(270 100% 5%) 0%, 
+      hsl(270 80% 4%) 50%,
+      hsl(270 100% 3%) 100%
+    );
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  .font-medium {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  button, .btn, [role="button"] {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-sm border border-card-border/30 rounded-2xl;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--sonivo-glow) / 0.5);
+  }
+
+  .glow-box {
+    box-shadow: 0 0 30px hsl(var(--sonivo-glow) / 0.3);
+  }
+
+  .icon-container {
+    @apply w-14 h-14 rounded-xl flex items-center justify-center;
+    background: linear-gradient(135deg, 
+      hsl(var(--sonivo-purple)) 0%, 
+      hsl(var(--sonivo-icon-bg)) 100%
+    );
+  }
+
+  .title-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(0 0% 100%) 0%,
+      hsl(var(--sonivo-lilac)) 50%,
+      hsl(var(--sonivo-purple)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 15px hsl(var(--sonivo-glow) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(var(--sonivo-glow) / 0.6);
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .splash-fade {
+    animation: splashFade 2s ease-in-out forwards;
+  }
+
+  @keyframes splashFade {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    30% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
